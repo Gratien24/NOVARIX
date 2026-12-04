@@ -108,6 +108,48 @@ building(x-17,z+20,12,h2,14,colors[Math.floor(Math.random()*colors.length)]);
 }
 
 // TREES
+// KIGALI CONVENTION CENTRE
+const kcc = new THREE.Group();
+
+const tower = new THREE.Mesh(
+new THREE.CylinderGeometry(7,9,28,32),
+mat(0x9babb5)
+);
+tower.position.y=14;
+kcc.add(tower);
+
+const dome = new THREE.Mesh(
+new THREE.SphereGeometry(10,32,16,0,Math.PI*2,0,Math.PI/2),
+mat(0x267b91)
+);
+dome.position.y=28;
+kcc.add(dome);
+
+const base = new THREE.Mesh(
+new THREE.CylinderGeometry(15,18,3,32),
+mat(0xd7d0bd)
+);
+base.position.y=1.5;
+kcc.add(base);
+
+kcc.position.set(55,0,55);
+scene.add(kcc);
+
+// KIGALI GREEN HILLS
+for(let i=0;i<12;i++){
+const hill=new THREE.Mesh(
+new THREE.SphereGeometry(1,16,12),
+mat(0x4b8950)
+);
+hill.scale.set(25+Math.random()*20,12+Math.random()*15,30);
+hill.position.set(
+-230+Math.random()*460,
+-5,
+-230+Math.random()*460
+);
+scene.add(hill);
+}
+
 function tree(x,z){
 let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,3,8),mat(0x79502c));
 trunk.position.set(x,1.5,z);scene.add(trunk);
