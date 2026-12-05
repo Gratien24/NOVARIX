@@ -107,6 +107,34 @@ building(x-17,z+20,12,h2,14,colors[Math.floor(Math.random()*colors.length)]);
 }
 }
 
+// REALISTIC KIGALI CONVENTION CENTRE
+const kcc = new THREE.Group();
+
+const base = new THREE.Mesh(
+  new THREE.CylinderGeometry(18, 20, 4, 48),
+  mat(0xd8d0bd)
+);
+base.position.y = 2;
+kcc.add(base);
+
+const tower = new THREE.Mesh(
+  new THREE.CylinderGeometry(9, 11, 25, 48),
+  mat(0x8ba7b5)
+);
+tower.position.y = 16.5;
+kcc.add(tower);
+
+const dome = new THREE.Mesh(
+  new THREE.SphereGeometry(
+    11, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2
+  ),
+  mat(0x167b91)
+);
+dome.position.y = 29;
+kcc.add(dome);
+
+kcc.position.set(55, 0, 55);
+scene.add(kcc);
 // TREES
 // KIGALI CONVENTION CENTRE
 const kcc = new THREE.Group();
