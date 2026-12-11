@@ -1,286 +1,285 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVARIX V3 - Kigali City</title>
+<title>NOVARIX V4 - Kigali City</title>
 <style>
-body{margin:0;overflow:hidden;font-family:Arial;background:#87ceeb}
-#hud{position:absolute;top:12px;left:12px;color:white;
-background:#101820eF;padding:14px;border-radius:9px;
-z-index:5;line-height:1.6}
-#hud b{color:#42eaff}
+  body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #87ceeb; }
+  #hud {
+    position: absolute; top: 14px; left: 14px; color: white;
+    background: rgba(16, 24, 32, 0.88); padding: 14px 18px; border-radius: 10px;
+    border-left: 4px solid #00e5ff; z-index: 5; line-height: 1.6;
+  }
+  #hud b { color: #00e5ff; font-size: 16px; }
+  #stats {
+    position: absolute; top: 14px; right: 14px; color: #00ff88;
+    background: rgba(16, 24, 32, 0.88); padding: 14px 18px; border-radius: 10px;
+    font-size: 18px; font-weight: bold; z-index: 5; text-align: right;
+  }
+  #msg {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85); color: #ffd700; padding: 10px 22px;
+    border-radius: 20px; font-weight: bold; display: none; z-index: 6;
+  }
 </style>
 </head>
 <body>
+
 <div id="hud">
-<b>NOVARIX V3 | KIGALI CITY</b><br>
-W A S D / Arrow keys: Drive<br>
-Green City • Roads • People • Cars
+  <b>NOVARIX V4 | KIGALI CITY</b><br>
+  <b>W A S D</b> / Utambi: Kugenda / Gutwara<br>
+  <b>F</b>: Kuvamo cyangwa Kwinjira mu modoka<br>
+  <b>Space</b>: Feri • <b>Shift</b>: Kwiruka / Nitro
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<div id="stats">
+  RWF <span id="money">50,000</span><br>
+  <span id="mode" style="color:#00e5ff; font-size:14px;">MODE: DRIVING</span>
+</div>
+
+<div id="msg"></div>
+
+<script src="three.min.js"></script>
 <script>
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9bd8f5);
-scene.fog=new THREE.Fog(0x9bd8f5,180,520);
+window.onload = function() {
+  if (typeof THREE === 'undefined') {
+    document.getElementById('hud').innerHTML += '<br><span style="color:#ff5252;">Ikibazo: three.min.js ntiyabonetse!</span>';
+    return;
+  }
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1000);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x8ecae6);
+  scene.fog = new THREE.Fog(0x8ecae6, 180, 520);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x60745a,1));
-const sun=new THREE.DirectionalLight(0xffffff,1);
-sun.position.set(100,150,80);
-sun.castShadow=true;
-scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  document.body.appendChild(renderer.domElement);
 
-function mat(color){return new THREE.MeshStandardMaterial({color});}
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x4a6b43, 1.1));
+  const sun = new THREE.DirectionalLight(0xfff5e4, 1.1);
+  sun.position.set(120, 180, 90);
+  sun.castShadow = true;
+  scene.add(sun);
 
-const ground=new THREE.Mesh(
-new THREE.PlaneGeometry(600,600),mat(0x668b55));
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-.15;
-scene.add(ground);
+  function mat(color, emissive = 0x000000) {
+    return new THREE.MeshStandardMaterial({ color, emissive, roughness: 0.7 });
+  }
 
-// KIGALI ROADS
-for(let i=-240;i<=240;i+=60){
-let r=new THREE.Mesh(new THREE.BoxGeometry(16,.12,520),mat(0x333b43));
-r.position.set(i,.01,0);scene.add(r);
-let r2=new THREE.Mesh(new THREE.BoxGeometry(520,.12,16),mat(0x333b43));
-r2.position.set(0,.01,i);scene.add(r2);
-}
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), mat(0x557a46));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.15;
+  scene.add(ground);
 
-// ROAD LINES
-for(let i=-240;i<=240;i+=60){
-for(let j=-240;j<240;j+=20){
-let line=new THREE.Mesh(new THREE.BoxGeometry(.35,.04,9),mat(0xffffff));
-line.position.set(i,.09,j);scene.add(line);
-let line2=new THREE.Mesh(new THREE.BoxGeometry(9,.04,.35),mat(0xffffff));
-line2.position.set(j,.09,i);scene.add(line2);
-}
-}
+  for (let i = -240; i <= 240; i += 60) {
+    let r = new THREE.Mesh(new THREE.BoxGeometry(16, 0.12, 540), mat(0x2b303a));
+    r.position.set(i, 0.01, 0);
+    scene.add(r);
+    let r2 = new THREE.Mesh(new THREE.BoxGeometry(540, 0.12, 16), mat(0x2b303a));
+    r2.position.set(0, 0.01, i);
+    scene.add(r2);
+  }
 
-// BUILDINGS WITH WINDOWS
-const colors=[0xc8b79c,0xb8c7ce,0xe5dfcf,0xaaaeb0,0xd6c4a8];
+  for (let i = -240; i <= 240; i += 60) {
+    for (let j = -240; j < 240; j += 20) {
+      let line = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.04, 9), mat(0xffffff));
+      line.position.set(i, 0.09, j);
+      scene.add(line);
+      let line2 = new THREE.Mesh(new THREE.BoxGeometry(9, 0.04, 0.35), mat(0xffffff));
+      line2.position.set(j, 0.09, i);
+      scene.add(line2);
+    }
+  }
 
-function building(x,z,w,h,d,color){
-let group=new THREE.Group();
-let base=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
-base.position.y=h/2;
-group.add(base);
+  const colors = [0xd8c8b0, 0xb8c7ce, 0xe5dfcf, 0xa3b1b8, 0xd6c4a8];
+  function building(x, z, w, h, d, color) {
+    let group = new THREE.Group();
+    let bMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+    bMesh.position.y = h / 2;
+    group.add(bMesh);
+    for (let y = 3; y < h - 1.5; y += 4) {
+      for (let a = -w / 2 + 2.2; a < w / 2 - 1.5; a += 3.2) {
+        let win = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.8, 0.15), mat(0x2c5364));
+        win.position.set(a, y, d / 2 + 0.06);
+        group.add(win);
+        let win2 = win.clone();
+        win2.position.z = -d / 2 - 0.06;
+        group.add(win2);
+      }
+    }
+    group.position.set(x, 0, z);
+    scene.add(group);
+  }
 
-// Windows on front and back
-for(let y=2.5;y<h-1;y+=3.5){
-for(let a=-w/2+2;a<w/2-1;a+=3){
-let win=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.8,.12),mat(0x426d83));
-win.position.set(a,y,d/2+.08);group.add(win);
-let win2=win.clone();
-win2.position.z=-d/2-.08;group.add(win2);
-}
-}
+  for (let x = -210; x <= 210; x += 60) {
+    for (let z = -210; z <= 210; z += 60) {
+      if (Math.abs(x - 60) < 35 && Math.abs(z - 60) < 35) continue;
+      let h = 12 + Math.random() * 36;
+      building(x + 20, z + 20, 15, h, 15, colors[Math.floor(Math.random() * colors.length)]);
+      if (Math.random() > 0.35) {
+        let h2 = 10 + Math.random() * 25;
+        building(x - 17, z + 20, 12, h2, 14, colors[Math.floor(Math.random() * colors.length)]);
+      }
+    }
+  }
 
-// Side windows
-for(let y=2.5;y<h-1;y+=3.5){
-for(let a=-d/2+2;a<d/2-1;a+=3){
-let win=new THREE.Mesh(new THREE.BoxGeometry(.12,1.8,1.5),mat(0x426d83));
-win.position.set(w/2+.08,y,a);group.add(win);
-}
-}
-group.position.set(x,0,z);
-scene.add(group);
-}
+  const kcc = new THREE.Group();
+  const kccBase = new THREE.Mesh(new THREE.CylinderGeometry(18, 20, 4, 48), mat(0xd8d0bd));
+  kccBase.position.y = 2;
+  kcc.add(kccBase);
+  const kccTower = new THREE.Mesh(new THREE.CylinderGeometry(9, 11, 24, 48), mat(0x8ba7b5));
+  kccTower.position.y = 16;
+  kcc.add(kccTower);
+  const kccDome = new THREE.Mesh(new THREE.SphereGeometry(11.5, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x00a8cc, 0x004d66));
+  kccDome.position.y = 28;
+  kcc.add(kccDome);
+  kcc.position.set(55, 0, 55);
+  scene.add(kcc);
 
-// CITY BLOCKS
-for(let x=-210;x<=210;x+=60){
-for(let z=-210;z<=210;z+=60){
-let h=12+Math.random()*35;
-building(x+20,z+20,15,h,15,colors[Math.floor(Math.random()*colors.length)]);
-if(Math.random()>.35){
-let h2=10+Math.random()*24;
-building(x-17,z+20,12,h2,14,colors[Math.floor(Math.random()*colors.length)]);
-}
-}
-}
+  for (let i = 0; i < 14; i++) {
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), mat(0x417a46));
+    hill.scale.set(35 + Math.random() * 25, 18 + Math.random() * 20, 35);
+    const angleHill = (i / 14) * Math.PI * 2;
+    hill.position.set(Math.cos(angleHill) * 310, -4, Math.sin(angleHill) * 310);
+    scene.add(hill);
+  }
 
-// REALISTIC KIGALI CONVENTION CENTRE
-const kcc = new THREE.Group();
+  function tree(x, z) {
+    let trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 3, 8), mat(0x6f4e37));
+    trunk.position.set(x, 1.5, z);
+    scene.add(trunk);
+    let leaves = new THREE.Mesh(new THREE.SphereGeometry(2.4, 9, 8), mat(0x2d6a4f));
+    leaves.position.set(x, 4, z);
+    scene.add(leaves);
+  }
+  for (let x = -230; x <= 230; x += 30) {
+    for (let z = -230; z <= 230; z += 60) {
+      if (Math.abs(x % 60) > 10) tree(x, z + 10);
+    }
+  }
 
-const base = new THREE.Mesh(
-  new THREE.CylinderGeometry(18, 20, 4, 48),
-  mat(0xd8d0bd)
-);
-base.position.y = 2;
-kcc.add(base);
+  const people = [];
+  function createPerson(x, z, shirtColor = 0x2478b9) {
+    let p = new THREE.Group();
+    let body = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.4, 8), mat(shirtColor));
+    body.position.y = 1.0;
+    p.add(body);
+    let head = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), mat(0x8d5524));
+    head.position.y = 1.95;
+    p.add(head);
+    p.position.set(x, 0, z);
+    scene.add(p);
+    return p;
+  }
 
-const tower = new THREE.Mesh(
-  new THREE.CylinderGeometry(9, 11, 25, 48),
-  mat(0x8ba7b5)
-);
-tower.position.y = 16.5;
-kcc.add(tower);
+  const shirtColors = [0xe63946, 0x2a9d8f, 0xf4a261, 0x457b9d, 0xffffff];
+  for (let i = 0; i < 35; i++) {
+    people.push(createPerson((Math.random() - 0.5) * 420, (Math.random() - 0.5) * 420, shirtColors[i % shirtColors.length]));
+  }
 
-const dome = new THREE.Mesh(
-  new THREE.SphereGeometry(
-    11, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2
-  ),
-  mat(0x167b91)
-);
-dome.position.y = 29;
-kcc.add(dome);
+  const hero = createPerson(0, 0, 0x00e5ff);
+  hero.visible = false;
 
-kcc.position.set(55, 0, 55);
-scene.add(kcc);
-// TREES
-// KIGALI CONVENTION CENTRE
-const kcc = new THREE.Group();
+  const allCars = [];
+  function createCar(color, x, z) {
+    let c = new THREE.Group();
+    let carBody = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 4.3), mat(color));
+    carBody.position.y = 0.75;
+    c.add(carBody);
+    let cabin = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.75, 2.2), mat(0x1d3557));
+    cabin.position.y = 1.45;
+    c.add(cabin);
+    for (let wx of [-1.05, 1.05]) {
+      for (let wz of [-1.35, 1.35]) {
+        let wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.28, 12), mat(0x111111));
+        wheel.rotation.z = Math.PI / 2;
+        wheel.position.set(wx, 0.4, wz);
+        c.add(wheel);
+      }
+    }
+    c.position.set(x, 0, z);
+    scene.add(c);
+    allCars.push(c);
+    return c;
+  }
 
-const tower = new THREE.Mesh(
-new THREE.CylinderGeometry(7,9,28,32),
-mat(0x9babb5)
-);
-tower.position.y=14;
-kcc.add(tower);
+  let currentCar = createCar(0x00b4d8, 0, 0);
+  const traffic = [
+    createCar(0xe63946, 5, 40),
+    createCar(0xffffff, -5, 90),
+    createCar(0xffb703, 5, 150),
+    createCar(0x2b2d42, -5, -60),
+    createCar(0x2a9d8f, 5, -130)
+  ];
 
-const dome = new THREE.Mesh(
-new THREE.SphereGeometry(10,32,16,0,Math.PI*2,0,Math.PI/2),
-mat(0x267b91)
-);
-dome.position.y=28;
-kcc.add(dome);
+  let money = 50000;
+  const cashPickups = [];
+  for (let i = 0; i < 15; i++) {
+    const cash = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.7, 1.4), mat(0x00ff88, 0x006633));
+    cash.position.set((Math.floor(Math.random() * 7) - 3) * 60, 0.8, (Math.random() - 0.5) * 400);
+    scene.add(cash);
+    cashPickups.push(cash);
+  }
 
-const base = new THREE.Mesh(
-new THREE.CylinderGeometry(15,18,3,32),
-mat(0xd7d0bd)
-);
-base.position.y=1.5;
-kcc.add(base);
+  function showMessage(text) {
+    const el = document.getElementById('msg');
+    el.innerText = text;
+    el.style.display = 'block';
+    clearTimeout(window.msgTimer);
+    window.msgTimer = setTimeout(() => el.style.display = 'none', 2500);
+  }
 
-kcc.position.set(55,0,55);
-scene.add(kcc);
+  const keys = {};
+  let inCar = true;
+  let angle = 0, speed = 0;
 
-// KIGALI GREEN HILLS
-for(let i=0;i<12;i++){
-const hill=new THREE.Mesh(
-new THREE.SphereGeometry(1,16,12),
-mat(0x4b8950)
-);
-hill.scale.set(25+Math.random()*20,12+Math.random()*15,30);
-hill.position.set(
--230+Math.random()*460,
--5,
--230+Math.random()*460
-);
-scene.add(hill);
-}
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (k === 'f') {
+      if (inCar) {
+        inCar = false;
+        speed = 0;
+        hero.position.set(currentCar.position.x - 2.5, 0, currentCar.position.z);
+        hero.rotation.y = angle;
+        hero.visible = true;
+        document.getElementById('mode').innerText = 'MODE: WALKING (Press F near car)';
+        showMessage('Ugiye n\'amaguru i Kigali!');
+      } else {
+        let nearest = null, minDist = 6.5;
+        allCars.forEach(c => {
+          const d = hero.position.distanceTo(c.position);
+          if (d < minDist) { minDist = d; nearest = c; }
+        });
+        if (nearest) {
+          currentCar = nearest;
+          angle = currentCar.rotation.y;
+          inCar = true;
+          hero.visible = false;
+          document.getElementById('mode').innerText = 'MODE: DRIVING (Press F to exit)';
+          showMessage('Winjiye mu modoka!');
+        } else {
+          showMessage('Egera imodoka kugira ngo uyinjiremo!');
+        }
+      }
+    }
+  });
 
-function tree(x,z){
-let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,3,8),mat(0x79502c));
-trunk.position.set(x,1.5,z);scene.add(trunk);
-let leaves=new THREE.Mesh(new THREE.SphereGeometry(2.5,9,8),mat(0x287b39));
-leaves.position.set(x,4,z);scene.add(leaves);
-}
-for(let x=-230;x<=230;x+=30){
-for(let z=-230;z<=230;z+=60){
-if(Math.abs(x%60)>10)tree(x,z+10);
-}
-}
+  window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
-// PEOPLE
-const people=[];
-function person(x,z){
-let p=new THREE.Group();
-let body=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,1.5,8),mat(0x2478b9));
-body.position.y=1;
-p.add(body);
-let head=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),mat(0xc58b62));
-head.position.y=2;p.add(head);
-p.position.set(x,0,z);scene.add(p);
-people.push(p);
-}
-for(let i=0;i<30;i++){
-person((Math.random()-.5)*400,(Math.random()-.5)*400);
-}
+  function animate() {
+    requestAnimationFrame(animate);
+    const activeObj = inCar ? currentCar : hero;
+    const maxSpeed = inCar ? (keys['shift'] ? 0.85 : 0.55) : (keys['shift'] ? 0.22 : 0.13);
+    const accel = inCar ? 0.012 : 0.02;
 
-// CARS
-function car(color){
-let c=new THREE.Group();
-let base=new THREE.Mesh(new THREE.BoxGeometry(2.2,.9,4.2),mat(color));
-base.position.y=.75;c.add(base);
-let top=new THREE.Mesh(new THREE.BoxGeometry(1.7,.8,2.2),mat(0x263b4b));
-top.position.y=1.45;c.add(top);
-for(let x of [-1,1]){
-for(let z of [-1.3,1.3]){
-let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.25,12),mat(0x171717));
-wheel.rotation.z=Math.PI/2;
-wheel.position.set(x, .4,z);c.add(wheel);
-}
-}
-scene.add(c);return c;
-}
+    if (keys['w'] || keys['arrowup']) speed = Math.min(speed + accel, maxSpeed);
+    else if (keys['s'] || keys['arrowdown']) speed = Math.max(speed - accel, -maxSpeed * 0.5);
+    else speed *= 0.93;
 
-const player=car(0x00bfff);
-player.position.set(0,0,0);
+    if (keys[' ']) speed *= 0.82;
 
-const traffic=[
-car(0xe53935),car(0xffffff),car(0xfbc02d),
-car(0x252525),car(0x27ae60)
-];
-traffic.forEach((c,i)=>{
-c.position.set(8,0,35+i*45);
-});
-
-// CONTROLS
-const keys={};
-onkeydown=e=>keys[e.key.toLowerCase()]=true;
-onkeyup=e=>keys[e.key.toLowerCase()]=false;
-
-let angle=0,speed=0;
-function animate(){
-requestAnimationFrame(animate);
-
-if(keys.w||keys.arrowup)speed=Math.min(speed+.008,.45);
-else if(keys.s||keys.arrowdown)speed=Math.max(speed-.008,-.2);
-else speed*=.96;
-
-if(keys.a||keys.arrowleft)angle+=.035;
-if(keys.d||keys.arrowright)angle-=.035;
-
-player.rotation.y=angle;
-player.position.x-=Math.sin(angle)*speed;
-player.position.z-=Math.cos(angle)*speed;
-
-traffic.forEach((c,i)=>{
-c.position.z-=.12+(i*.025);
-if(c.position.z<-250)c.position.z=250;
-});
-
-people.forEach((p,i)=>{
-p.position.x+=Math.sin(Date.now()*.0005+i)*.008;
-p.position.z+=Math.cos(Date.now()*.0005+i)*.008;
-});
-
-const target=new THREE.Vector3(
-player.position.x+Math.sin(angle)*14,
-10,
-player.position.z+Math.cos(angle)*14
-);
-camera.position.lerp(target,.08);
-camera.lookAt(player.position.x,1,player.position.z);
-
-renderer.render(scene,camera);
-}
-animate();
-
-onresize=()=>{
-camera.aspect=innerWidth/innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);
-};
-</script>
-</body>
-</html>
+    if (Math.abs(speed) > 0.005 || !inCar) {
